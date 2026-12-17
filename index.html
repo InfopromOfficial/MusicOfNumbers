@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Music of Numbers</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <canvas id="vizCanvas" class="viz-canvas"></canvas>
+
+        <div class="content">
+            <h1>Музыка чисел</h1>
+            <p class="hint">Каждая цифра — нота. Введи число и слушай.</p>
+
+            <div class="controls">
+                <div class="input-wrap">
+                    <input id="numberInput" type="text" placeholder="Введи число, например 3.14159" autocomplete="off">
+                    <button id="clearBtn" class="clear-btn" type="button" title="Очистить"
+                        aria-label="Очистить">×</button>
+                </div>
+                <button id="playBtn" class="btn-primary" type="button">Играть</button>
+            </div>
+
+            <div class="presets">
+                <span class="presets-label">Готовые числа:</span>
+                <button class="preset" data-value="01123581321345589144233377610987159725844181676510946177112865746368750251213931964183">Фибоначчи</button>
+                <button class="preset" data-value="31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679">π</button>
+                <button class="preset" data-value="27182818284590452353602874713526624977572470936999595749669676277240766303535475945713821785251664274">e</button>
+                <button class="preset" data-value="14142135623730950488016887242096980785696718753769480731766797379907324784621">√2</button>
+                <button class="preset" data-value="16180339887498948482045868343656381177203091798057628621354486227052604628189024497072072041893911375">φ</button>
+            </div>
+
+            <div class="transport">
+                <button id="pauseBtn" class="btn-icon" type="button" title="Пауза" aria-label="Пауза">⏸</button>
+                <button id="resumeBtn" class="btn-icon" type="button" title="Продолжить"
+                    aria-label="Продолжить">▶</button>
+                <button id="resetBtn" class="btn-icon" type="button" title="Сброс" aria-label="Сброс">⏹</button>
+
+                <div class="mode-switch">
+                    <label class="mode-label">Звук:</label>
+                    <select id="modeSelect">
+                        <option value="sample">Ноты (файлы)</option>
+                        <option value="simple">Простые ноты</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="transport transport-export">
+                <button id="exportBtn" class="btn-export" type="button">Экспорт WAV</button>
+                <span id="exportStatus" class="export-status"></span>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <span id="progressText" class="progress-text">0 / 0</span>
+            </div>
+
+            <div class="status">
+                <span id="statusDot" class="status-dot"></span>
+                <span id="statusText">Ожидание</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
